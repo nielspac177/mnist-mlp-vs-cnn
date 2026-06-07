@@ -1,0 +1,16 @@
+# Configuracion del modelo base MLP (Parte A)
+name: mlp
+model:
+  type: mlp
+  hidden_sizes: [512, 256]   # >= 2 capas ocultas (requisito del enunciado)
+  dropout: 0.0               # el modelo base no usa regularizacion
+training:
+  epochs: 15
+  batch_size: 128
+  lr: 0.001
+  weight_decay: 0.0
+  optimizer: adam
+  scheduler: none
+  augment: false
+  early_stopping_patience: 5
+seed: 42

@@ -1,0 +1,19 @@
+# Configuracion de la CNN regularizada (Parte C)
+# Combina 4 tecnicas: Dropout, Weight decay (L2), Data augmentation y LR scheduling.
+name: cnn_reg
+model:
+  type: cnn
+  channels: [32, 64]
+  fc_hidden: 128
+  dropout: 0.25        # (1) Dropout
+  batchnorm: true      # Batch normalization (presente tambien en la CNN base)
+training:
+  epochs: 20
+  batch_size: 128
+  lr: 0.001
+  weight_decay: 0.0005 # (2) Weight decay (L2)
+  optimizer: adam
+  scheduler: cosine    # (3) Learning rate scheduling (CosineAnnealingLR)
+  augment: true        # (4) Data augmentation (RandomAffine: rotacion + traslacion)
+  early_stopping_patience: 7
+seed: 42

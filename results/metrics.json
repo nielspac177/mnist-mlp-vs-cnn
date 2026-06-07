@@ -1,0 +1,1053 @@
+{
+  "environment": {
+    "torch": "2.12.0",
+    "device": "mps",
+    "platform": "macOS-26.1-arm64-arm-64bit"
+  },
+  "models": [
+    {
+      "name": "mlp",
+      "seed": 42,
+      "device": "mps",
+      "hyperparameters": {
+        "model": {
+          "type": "mlp",
+          "hidden_sizes": [
+            512,
+            256
+          ],
+          "dropout": 0.0
+        },
+        "training": {
+          "epochs": 15,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "optimizer": "adam",
+          "scheduler": "none",
+          "augment": false,
+          "early_stopping_patience": 5
+        }
+      },
+      "n_params": 535818,
+      "best_epoch": 8,
+      "epochs_run": 13,
+      "val_acc": 0.9805,
+      "test_acc": 0.9819,
+      "test_loss": 0.07464237243919052,
+      "train_time_sec": 150.39349954100908,
+      "n_train": 54000,
+      "n_val": 6000,
+      "n_test": 10000,
+      "confusion_matrix": [
+        [
+          974,
+          1,
+          0,
+          1,
+          0,
+          1,
+          2,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1120,
+          3,
+          1,
+          0,
+          1,
+          2,
+          1,
+          6,
+          1
+        ],
+        [
+          3,
+          0,
+          1013,
+          3,
+          1,
+          0,
+          2,
+          6,
+          4,
+          0
+        ],
+        [
+          1,
+          0,
+          5,
+          993,
+          0,
+          4,
+          0,
+          6,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          5,
+          0,
+          960,
+          0,
+          5,
+          1,
+          1,
+          9
+        ],
+        [
+          4,
+          0,
+          0,
+          4,
+          1,
+          878,
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          4,
+          2,
+          0,
+          0,
+          2,
+          2,
+          946,
+          0,
+          2,
+          0
+        ],
+        [
+          3,
+          3,
+          11,
+          0,
+          1,
+          0,
+          0,
+          1000,
+          1,
+          9
+        ],
+        [
+          4,
+          0,
+          3,
+          5,
+          0,
+          4,
+          1,
+          3,
+          950,
+          4
+        ],
+        [
+          2,
+          1,
+          0,
+          5,
+          10,
+          4,
+          1,
+          0,
+          1,
+          985
+        ]
+      ],
+      "per_class_accuracy": [
+        0.9938775510204082,
+        0.986784140969163,
+        0.9815891472868217,
+        0.9831683168316832,
+        0.9775967413441955,
+        0.984304932735426,
+        0.9874739039665971,
+        0.9727626459143969,
+        0.9753593429158111,
+        0.9762140733399405
+      ],
+      "figures": {
+        "curves": "/Users/nielspacheco/Desktop/Classes/UNI/Maestria IA/Redes Neuronales/mnist-mlp-vs-cnn/results/figures/curves_mlp.png",
+        "confusion": "/Users/nielspacheco/Desktop/Classes/UNI/Maestria IA/Redes Neuronales/mnist-mlp-vs-cnn/results/figures/confusion_mlp.png",
+        "per_class": "/Users/nielspacheco/Desktop/Classes/UNI/Maestria IA/Redes Neuronales/mnist-mlp-vs-cnn/results/figures/per_class_mlp.png",
+        "correct": "/Users/nielspacheco/Desktop/Classes/UNI/Maestria IA/Redes Neuronales/mnist-mlp-vs-cnn/results/figures/correct_mlp.png",
+        "incorrect": "/Users/nielspacheco/Desktop/Classes/UNI/Maestria IA/Redes Neuronales/mnist-mlp-vs-cnn/results/figures/incorrect_mlp.png"
+      }
+    },
+    {
+      "name": "cnn",
+      "seed": 42,
+      "device": "mps",
+      "hyperparameters": {
+        "model": {
+          "type": "cnn",
+          "channels": [
+            32,
+            64
+          ],
+          "fc_hidden": 128,
+          "dropout": 0.0,
+          "batchnorm": true
+        },
+        "training": {
+          "epochs": 15,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "optimizer": "adam",
+          "scheduler": "none",
+          "augment": false,
+          "early_stopping_patience": 5
+        }
+      },
+      "n_params": 421834,
+      "best_epoch": 5,
+      "epochs_run": 10,
+      "val_acc": 0.9905,
+      "test_acc": 0.9917,
+      "test_loss": 0.028203939737798646,
+      "train_time_sec": 135.2017109169974,
+      "n_train": 54000,
+      "n_val": 6000,
+      "n_test": 10000,
+      "confusion_matrix": [
+        [
+          973,
+          0,
+          2,
+          0,
+          0,
+          1,
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1127,
+          2,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1026,
+          1,
+          1,
+          0,
+          0,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          1008,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          979,
+          0,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          0,
+          6,
+          0,
+          883,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          4,
+          1,
+          0,
+          0,
+          1,
+          1,
+          951,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          0,
+          0,
+          1,
+          0,
+          1013,
+          1,
+          6
+        ],
+        [
+          2,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          967,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          8,
+          3,
+          3,
+          0,
+          1,
+          3,
+          990
+        ]
+      ],
+      "per_class_accuracy": [
+        0.9928571428571429,
+        0.9929515418502203,
+        0.9941860465116279,
+        0.998019801980198,
+        0.9969450101832994,
+        0.9899103139013453,
+        0.9926931106471816,
+        0.9854085603112841,
+        0.9928131416837782,
+        0.981169474727453
+      ],
+      "figures": {
+        "curves": "/Users/nielspacheco/Desktop/Classes/UNI/Maestria IA/Redes Neuronales/mnist-mlp-vs-cnn/results/figures/curves_cnn.png",
+        "confusion": "/Users/nielspacheco/Desktop/Classes/UNI/Maestria IA/Redes Neuronales/mnist-mlp-vs-cnn/results/figures/confusion_cnn.png",
+        "per_class": "/Users/nielspacheco/Desktop/Classes/UNI/Maestria IA/Redes Neuronales/mnist-mlp-vs-cnn/results/figures/per_class_cnn.png",
+        "correct": "/Users/nielspacheco/Desktop/Classes/UNI/Maestria IA/Redes Neuronales/mnist-mlp-vs-cnn/results/figures/correct_cnn.png",
+        "incorrect": "/Users/nielspacheco/Desktop/Classes/UNI/Maestria IA/Redes Neuronales/mnist-mlp-vs-cnn/results/figures/incorrect_cnn.png"
+      }
+    },
+    {
+      "name": "cnn_reg",
+      "seed": 42,
+      "device": "mps",
+      "hyperparameters": {
+        "model": {
+          "type": "cnn",
+          "channels": [
+            32,
+            64
+          ],
+          "fc_hidden": 128,
+          "dropout": 0.25,
+          "batchnorm": true
+        },
+        "training": {
+          "epochs": 20,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0005,
+          "optimizer": "adam",
+          "scheduler": "cosine",
+          "augment": true,
+          "early_stopping_patience": 7
+        }
+      },
+      "n_params": 421834,
+      "best_epoch": 17,
+      "epochs_run": 20,
+      "val_acc": 0.9946666666666667,
+      "test_acc": 0.995,
+      "test_loss": 0.01695046006764751,
+      "train_time_sec": 267.43076600000495,
+      "n_train": 54000,
+      "n_val": 6000,
+      "n_test": 10000,
+      "confusion_matrix": [
+        [
+          977,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1131,
+          2,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1029,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1007,
+          0,
+          2,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          977,
+          0,
+          1,
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          0,
+          886,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          4,
+          1,
+          0,
+          0,
+          1,
+          949,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          3,
+          0,
+          0,
+          0,
+          0,
+          1022,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          970,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          2,
+          0,
+          1002
+        ]
+      ],
+      "per_class_accuracy": [
+        0.996938775510204,
+        0.9964757709251101,
+        0.997093023255814,
+        0.997029702970297,
+        0.994908350305499,
+        0.9932735426008968,
+        0.9906054279749478,
+        0.9941634241245136,
+        0.9958932238193019,
+        0.9930624380574826
+      ],
+      "figures": {
+        "curves": "/Users/nielspacheco/Desktop/Classes/UNI/Maestria IA/Redes Neuronales/mnist-mlp-vs-cnn/results/figures/curves_cnn_reg.png",
+        "confusion": "/Users/nielspacheco/Desktop/Classes/UNI/Maestria IA/Redes Neuronales/mnist-mlp-vs-cnn/results/figures/confusion_cnn_reg.png",
+        "per_class": "/Users/nielspacheco/Desktop/Classes/UNI/Maestria IA/Redes Neuronales/mnist-mlp-vs-cnn/results/figures/per_class_cnn_reg.png",
+        "correct": "/Users/nielspacheco/Desktop/Classes/UNI/Maestria IA/Redes Neuronales/mnist-mlp-vs-cnn/results/figures/correct_cnn_reg.png",
+        "incorrect": "/Users/nielspacheco/Desktop/Classes/UNI/Maestria IA/Redes Neuronales/mnist-mlp-vs-cnn/results/figures/incorrect_cnn_reg.png"
+      }
+    }
+  ],
+  "ablation_mlp_width": [
+    {
+      "name": "mlp_w256",
+      "seed": 42,
+      "device": "mps",
+      "hyperparameters": {
+        "model": {
+          "type": "mlp",
+          "hidden_sizes": [
+            256,
+            128
+          ],
+          "dropout": 0.0
+        },
+        "training": {
+          "epochs": 15,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "optimizer": "adam",
+          "scheduler": "none",
+          "augment": false,
+          "early_stopping_patience": 5
+        }
+      },
+      "n_params": 235146,
+      "best_epoch": 11,
+      "epochs_run": 15,
+      "val_acc": 0.9808333333333333,
+      "test_acc": 0.9794,
+      "test_loss": 0.08640844686380587,
+      "train_time_sec": 175.85449937499652,
+      "n_train": 54000,
+      "n_val": 6000,
+      "n_test": 10000,
+      "confusion_matrix": [
+        [
+          973,
+          0,
+          1,
+          0,
+          0,
+          0,
+          3,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1121,
+          3,
+          3,
+          0,
+          1,
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          3,
+          0,
+          1011,
+          5,
+          2,
+          0,
+          5,
+          5,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          997,
+          0,
+          2,
+          0,
+          4,
+          2,
+          4
+        ],
+        [
+          1,
+          0,
+          3,
+          0,
+          944,
+          1,
+          6,
+          3,
+          0,
+          24
+        ],
+        [
+          2,
+          0,
+          0,
+          10,
+          1,
+          870,
+          5,
+          1,
+          1,
+          2
+        ],
+        [
+          3,
+          2,
+          0,
+          1,
+          2,
+          2,
+          947,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          10,
+          4,
+          1,
+          0,
+          0,
+          1008,
+          0,
+          5
+        ],
+        [
+          2,
+          0,
+          3,
+          10,
+          2,
+          5,
+          7,
+          3,
+          937,
+          5
+        ],
+        [
+          1,
+          1,
+          0,
+          5,
+          3,
+          5,
+          2,
+          6,
+          0,
+          986
+        ]
+      ],
+      "per_class_accuracy": [
+        0.9928571428571429,
+        0.9876651982378855,
+        0.9796511627906976,
+        0.9871287128712871,
+        0.9613034623217923,
+        0.9753363228699552,
+        0.988517745302714,
+        0.980544747081712,
+        0.9620123203285421,
+        0.977205153617443
+      ],
+      "figures": {}
+    },
+    {
+      "name": "mlp_w512",
+      "seed": 42,
+      "device": "mps",
+      "hyperparameters": {
+        "model": {
+          "type": "mlp",
+          "hidden_sizes": [
+            512,
+            256
+          ],
+          "dropout": 0.0
+        },
+        "training": {
+          "epochs": 15,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "optimizer": "adam",
+          "scheduler": "none",
+          "augment": false,
+          "early_stopping_patience": 5
+        }
+      },
+      "n_params": 535818,
+      "best_epoch": 8,
+      "epochs_run": 13,
+      "val_acc": 0.9805,
+      "test_acc": 0.9819,
+      "test_loss": 0.07464237243919052,
+      "train_time_sec": 154.42928204199416,
+      "n_train": 54000,
+      "n_val": 6000,
+      "n_test": 10000,
+      "confusion_matrix": [
+        [
+          974,
+          1,
+          0,
+          1,
+          0,
+          1,
+          2,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1120,
+          3,
+          1,
+          0,
+          1,
+          2,
+          1,
+          6,
+          1
+        ],
+        [
+          3,
+          0,
+          1013,
+          3,
+          1,
+          0,
+          2,
+          6,
+          4,
+          0
+        ],
+        [
+          1,
+          0,
+          5,
+          993,
+          0,
+          4,
+          0,
+          6,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          5,
+          0,
+          960,
+          0,
+          5,
+          1,
+          1,
+          9
+        ],
+        [
+          4,
+          0,
+          0,
+          4,
+          1,
+          878,
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          4,
+          2,
+          0,
+          0,
+          2,
+          2,
+          946,
+          0,
+          2,
+          0
+        ],
+        [
+          3,
+          3,
+          11,
+          0,
+          1,
+          0,
+          0,
+          1000,
+          1,
+          9
+        ],
+        [
+          4,
+          0,
+          3,
+          5,
+          0,
+          4,
+          1,
+          3,
+          950,
+          4
+        ],
+        [
+          2,
+          1,
+          0,
+          5,
+          10,
+          4,
+          1,
+          0,
+          1,
+          985
+        ]
+      ],
+      "per_class_accuracy": [
+        0.9938775510204082,
+        0.986784140969163,
+        0.9815891472868217,
+        0.9831683168316832,
+        0.9775967413441955,
+        0.984304932735426,
+        0.9874739039665971,
+        0.9727626459143969,
+        0.9753593429158111,
+        0.9762140733399405
+      ],
+      "figures": {}
+    },
+    {
+      "name": "mlp_w1024",
+      "seed": 42,
+      "device": "mps",
+      "hyperparameters": {
+        "model": {
+          "type": "mlp",
+          "hidden_sizes": [
+            1024,
+            512
+          ],
+          "dropout": 0.0
+        },
+        "training": {
+          "epochs": 15,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "optimizer": "adam",
+          "scheduler": "none",
+          "augment": false,
+          "early_stopping_patience": 5
+        }
+      },
+      "n_params": 1333770,
+      "best_epoch": 9,
+      "epochs_run": 14,
+      "val_acc": 0.981,
+      "test_acc": 0.9816,
+      "test_loss": 0.08256794102043495,
+      "train_time_sec": 101.08678625000175,
+      "n_train": 54000,
+      "n_val": 6000,
+      "n_test": 10000,
+      "confusion_matrix": [
+        [
+          971,
+          0,
+          3,
+          1,
+          0,
+          1,
+          2,
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          1121,
+          2,
+          2,
+          0,
+          1,
+          3,
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          1019,
+          0,
+          1,
+          0,
+          1,
+          4,
+          7,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          986,
+          0,
+          2,
+          0,
+          3,
+          9,
+          3
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          962,
+          0,
+          5,
+          2,
+          0,
+          10
+        ],
+        [
+          2,
+          0,
+          0,
+          7,
+          1,
+          865,
+          10,
+          1,
+          5,
+          1
+        ],
+        [
+          4,
+          2,
+          0,
+          0,
+          3,
+          2,
+          946,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          10,
+          1,
+          1,
+          0,
+          0,
+          1000,
+          3,
+          12
+        ],
+        [
+          0,
+          0,
+          3,
+          3,
+          0,
+          1,
+          2,
+          2,
+          959,
+          4
+        ],
+        [
+          2,
+          1,
+          1,
+          2,
+          8,
+          3,
+          1,
+          0,
+          4,
+          987
+        ]
+      ],
+      "per_class_accuracy": [
+        0.9908163265306122,
+        0.9876651982378855,
+        0.9874031007751938,
+        0.9762376237623762,
+        0.9796334012219959,
+        0.9697309417040358,
+        0.9874739039665971,
+        0.9727626459143969,
+        0.9845995893223819,
+        0.9781962338949455
+      ],
+      "figures": {}
+    }
+  ]
+}

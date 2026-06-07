@@ -1,0 +1,290 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noindentfirst]{babel}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{siunitx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+
+\graphicspath{{../results/figures/}}
+
+% ----------------------------------------------------------------------------
+% Valores numericos generados automaticamente desde results/metrics.json.
+% Centralizarlos aqui garantiza que el texto y las tablas sean coherentes y
+% verificables (una sola fuente de verdad).
+% ----------------------------------------------------------------------------
+\newcommand{\MLPparams}{535{,}818}
+\newcommand{\MLPval}{98.05}
+\newcommand{\MLPtest}{98.19}
+\newcommand{\MLPgap}{1.7}
+\newcommand{\MLPbestep}{8}
+\newcommand{\MLPtime}{150}
+
+\newcommand{\CNNparams}{421{,}834}
+\newcommand{\CNNval}{99.05}
+\newcommand{\CNNtest}{99.17}
+\newcommand{\CNNtime}{135}
+\newcommand{\CNNbestep}{5}
+
+\newcommand{\CNNRparams}{421{,}834}
+\newcommand{\CNNRval}{99.47}
+\newcommand{\CNNRtest}{99.50}
+\newcommand{\CNNRtime}{267}
+\newcommand{\CNNRbestep}{17}
+
+\newcommand{\AblWsmall}{97.94}   % test acc, 256
+\newcommand{\AblWmed}{98.19}     % test acc, 512
+\newcommand{\AblWlarge}{98.16}   % test acc, 1024
+\newcommand{\AblPsmall}{235{,}146}    % params, 256
+\newcommand{\AblPlarge}{1{,}333{,}770} % params, 1024
+
+\newcommand{\EnvTorch}{2.12.0}
+\newcommand{\EnvDevice}{MPS (Apple Silicon)}
+
+\title{\vspace{-1.5em}Clasificaci\'on de D\'igitos Manuscritos con Redes Neuronales:\\
+Comparaci\'on entre MLP y CNN sobre MNIST}
+\author{Niels Pacheco-Barrios}
+\date{\today}
+
+\begin{document}
+\maketitle
+\vspace{-1.2em}
+
+\begin{abstract}
+\noindent
+Se implementan y comparan dos arquitecturas de redes neuronales para la clasificaci\'on de
+d\'igitos manuscritos sobre el conjunto MNIST: un perceptr\'on multicapa (MLP) y una red neuronal
+convolucional (CNN), ambas en PyTorch. Se analiza el sobreajuste y la generalizaci\'on, y se
+eval\'ua el efecto de cuatro t\'ecnicas de regularizaci\'on (dropout, weight decay, data
+augmentation y \emph{learning rate scheduling}). La CNN regularizada alcanza
+\CNNRtest\% de exactitud en prueba, superando la meta del \SI{98}{\percent}, con menos
+par\'ametros que el MLP. Se discute por qu\'e las CNN son m\'as adecuadas que los MLP para datos
+de imagen y se documenta un flujo de trabajo completamente reproducible.
+\end{abstract}
+
+% ============================================================================
+\section{Introducci\'on y objetivos}
+% ============================================================================
+El reconocimiento de d\'igitos manuscritos es un problema can\'onico de visi\'on por computadora
+y un banco de pruebas est\'andar para arquitecturas de redes neuronales~\cite{lecun1998gradient}.
+El conjunto MNIST contiene \num{70000} im\'agenes en escala de grises de \(28\times28\) p\'ixeles,
+distribuidas en \num{60000} para entrenamiento y \num{10000} para prueba, etiquetadas en diez
+clases (d\'igitos del 0 al 9).
+
+Este trabajo persigue cinco objetivos: (i)~implementar redes neuronales en PyTorch; (ii)~comparar
+arquitecturas MLP y CNN; (iii)~analizar el sobreajuste y la generalizaci\'on; (iv)~evaluar los
+modelos mediante m\'etricas y visualizaciones; y (v)~comunicar los resultados de forma clara. El
+\'enfasis no est\'a \'unicamente en la exactitud, sino en \emph{justificar} las decisiones de
+dise\~no con evidencia experimental.
+
+% ============================================================================
+\section{Datos y metodolog\'ia}
+% ============================================================================
+Se utiliza \texttt{torchvision.datasets.MNIST}. El conjunto oficial de entrenamiento se divide de
+forma reproducible (semilla 42) en \num{54000} im\'agenes de entrenamiento y \num{6000} de
+validaci\'on, mediante una permutaci\'on aleatoria con \'indices disjuntos (sin fuga de datos). El
+conjunto de prueba (\num{10000}) se reserva exclusivamente para la evaluaci\'on final. Las
+im\'agenes se normalizan con media \num{0.1307} y desviaci\'on \num{0.3081} (estad\'isticos
+est\'andar de MNIST).
+
+Todos los modelos se entrenan con el optimizador Adam~\cite{kingma2015adam} y p\'erdida de entrop\'ia
+cruzada. Se emplea \emph{early stopping} sobre la exactitud de validaci\'on (paciencia de 5--7
+\'epocas), conservando los pesos de la mejor \'epoca para la evaluaci\'on en prueba. La
+Tabla~\ref{tab:hparams} resume los hiperpar\'ametros. El c\'odigo es modular (paquete
+\texttt{mnist\_dl}) y el experimento completo se reproduce con un \'unico comando.
+
+\begin{table}[H]
+\centering
+\caption{Hiperpar\'ametros por modelo. WD = weight decay; Aug = data augmentation.}
+\label{tab:hparams}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+Modelo & \'Epocas & Batch & LR & WD & Dropout & Scheduler & Aug \\
+\midrule
+MLP                  & 15 & 128 & \num{1e-3} & 0          & 0    & --     & No \\
+CNN                  & 15 & 128 & \num{1e-3} & 0          & 0    & --     & No \\
+CNN + Regularizaci\'on & 20 & 128 & \num{1e-3} & \num{5e-4} & 0.25 & Cosine & S\'i \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Entorno.} Los experimentos se ejecutan con PyTorch \EnvTorch{} sobre \EnvDevice{}. La
+semilla global y la partici\'on son deterministas; no obstante, algunas operaciones del backend MPS
+no son completamente deterministas, por lo que pueden existir variaciones m\'inimas entre
+ejecuciones.
+
+% ============================================================================
+\section{Arquitecturas}
+% ============================================================================
+\paragraph{MLP (Parte A).} Recibe la imagen aplanada (\(784\) entradas) y la procesa con dos capas
+ocultas de 512 y 256 neuronas con activaci\'on ReLU, seguidas de una capa de salida de 10 logits.
+El n\'umero de par\'ametros es
+\[
+784{\times}512 + 512 + 512{\times}256 + 256 + 256{\times}10 + 10 = \MLPparams,
+\]
+es decir, \textbf{\MLPparams} par\'ametros entrenables.
+
+\paragraph{CNN (Parte B).} Dos bloques convolucionales
+\texttt{Conv(3$\times$3)\,--\,BatchNorm\,--\,ReLU\,--\,MaxPool(2)} con 32 y 64 canales reducen el mapa
+espacial de \(28\times28\) a \(7\times7\); a continuaci\'on, una capa totalmente conectada de 128
+unidades y la capa de salida de 10 logits. Total: \textbf{\CNNparams} par\'ametros. La normalizaci\'on
+por lotes~\cite{ioffe2015batch} estabiliza y acelera el entrenamiento.
+
+\paragraph{CNN + Regularizaci\'on (Parte C).} La misma CNN combinada con cuatro t\'ecnicas:
+\textbf{dropout}~\cite{srivastava2014dropout} (\(p=0.25\)) antes de la salida; \textbf{weight decay}
+(L2, \(\lambda=\num{5e-4}\)); \textbf{data augmentation} (\texttt{RandomAffine}: rotaci\'on \(\pm10^\circ\)
+y traslaci\'on \(\pm10\%\)); y \textbf{\emph{learning rate scheduling}} con recocido cosenoidal
+(\emph{cosine annealing})~\cite{loshchilov2017sgdr}.
+
+% ============================================================================
+\section{Resultados}
+% ============================================================================
+La Tabla~\ref{tab:comparison} compara los tres modelos. La CNN supera al MLP en exactitud de prueba
+usando \emph{menos} par\'ametros, y la regularizaci\'on mejora a\'un m\'as la generalizaci\'on,
+alcanzando \textbf{\CNNRtest\%} y cumpliendo la meta del \SI{98}{\percent}.
+
+\begin{table}[H]
+\centering
+\caption{Comparaci\'on de modelos. Tiempo = entrenamiento total (early stopping) en \EnvDevice.}
+\label{tab:comparison}
+\small
+\input{../results/tables/comparison.tex}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{comparison.png}
+\caption{Exactitud en prueba (izq.) y n\'umero de par\'ametros (der.) por modelo. La CNN logra
+mayor exactitud con menos par\'ametros que el MLP.}
+\label{fig:comparison}
+\end{figure}
+
+\subsection{Curvas de entrenamiento y sobreajuste}
+La Figura~\ref{fig:curves} muestra las curvas de p\'erdida y exactitud. En el MLP
+(Fig.~\ref{fig:curves-mlp}) la exactitud de entrenamiento supera ampliamente a la de validaci\'on y
+la p\'erdida de validaci\'on deja de descender mientras la de entrenamiento contin\'ua bajando: es
+una se\~nal clara de \textbf{sobreajuste}. La brecha train--val en el MLP es de
+\(\approx\MLPgap\) puntos. La CNN regularizada (Fig.~\ref{fig:curves-cnnr}) mantiene las curvas de
+entrenamiento y validaci\'on mucho m\'as cercanas, evidenciando mejor generalizaci\'on.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}
+  \includegraphics[width=\textwidth]{curves_mlp.png}
+  \caption{MLP: sobreajuste (brecha train--val).}
+  \label{fig:curves-mlp}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}
+  \includegraphics[width=\textwidth]{curves_cnn_reg.png}
+  \caption{CNN regularizada: curvas cercanas.}
+  \label{fig:curves-cnnr}
+\end{subfigure}
+\caption{Curvas de p\'erdida y exactitud por \'epoca.}
+\label{fig:curves}
+\end{figure}
+
+\subsection{Matriz de confusi\'on y errores}
+La Figura~\ref{fig:confusion} muestra la matriz de confusi\'on de la CNN regularizada en prueba.
+De las \num{10000} im\'agenes de prueba, el modelo solo falla en 50 (\CNNRtest\% de acierto). Los
+errores se concentran en pares de d\'igitos visualmente similares: los m\'as frecuentes son
+\(9\!\to\!4\), \(6\!\to\!1\), \(5\!\to\!3\) y \(7\!\to\!2\). La Figura~\ref{fig:samples}
+ilustra predicciones correctas e incorrectas; muchos errores corresponden a d\'igitos ambiguos o mal
+escritos que tambi\'en confundir\'ian a un humano.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{confusion_cnn_reg.png}
+\caption{Matriz de confusi\'on de la CNN regularizada (conjunto de prueba). La diagonal concentra
+casi todos los casos.}
+\label{fig:confusion}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}
+  \includegraphics[width=\textwidth]{correct_cnn_reg.png}
+  \caption{Predicciones correctas.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}
+  \includegraphics[width=\textwidth]{incorrect_cnn_reg.png}
+  \caption{Predicciones incorrectas (d\'igitos ambiguos).}
+\end{subfigure}
+\caption{Ejemplos de predicciones de la CNN regularizada en prueba.}
+\label{fig:samples}
+\end{figure}
+
+% ============================================================================
+\section{Regularizaci\'on: convergencia y generalizaci\'on (Parte C)}
+% ============================================================================
+\paragraph{Convergencia.} El data augmentation introduce variabilidad que ralentiza el descenso de
+la p\'erdida de entrenamiento en las primeras \'epocas (la tarea efectiva es m\'as dif\'icil), pero
+el \emph{cosine annealing} reduce progresivamente la tasa de aprendizaje y permite un ajuste fino
+estable hacia el final. El resultado es una convergencia algo m\'as lenta por \'epoca pero m\'as
+robusta.
+
+\paragraph{Generalizaci\'on.} El efecto neto es positivo: la brecha entre exactitud de entrenamiento
+y de validaci\'on se reduce respecto a la CNN sin regularizar, y la exactitud de prueba mejora de
+\CNNtest\% a \CNNRtest\%. Cada t\'ecnica ataca el sobreajuste por una v\'ia distinta: el dropout
+evita la coadaptaci\'on de neuronas, el weight decay penaliza pesos grandes, y el augmentation
+expone al modelo a variaciones realistas (rotaciones y traslaciones) que mejoran la invariancia.
+
+\paragraph{Ablaci\'on del ancho del MLP.} Para responder ``\,\emph{c\'omo afecta el n\'umero de
+neuronas por capa}\,'', se entrenan MLP con primera capa oculta de 256, 512 y 1024 neuronas. Ampliar
+de 256 (\AblPsmall{} par\'ametros) a 512 neuronas mejora la exactitud de prueba de \AblWsmall\% a
+\AblWmed\%; sin embargo, duplicarla de nuevo hasta 1024 (\AblPlarge{} par\'ametros) \emph{no} aporta
+ganancia (\AblWlarge\%). Es un caso claro de \textbf{rendimientos decrecientes}: m\'as neuronas
+aumentan la capacidad de representaci\'on, pero tambi\'en el riesgo de sobreajuste y el coste
+computacional, sin cerrar la brecha estructural frente a la CNN.
+
+% ============================================================================
+\section{Discusi\'on}
+% ============================================================================
+\paragraph{\textmd{1. ¿Qu\'e arquitectura funcion\'o mejor y por qu\'e?}}
+La CNN, y por margen claro. A diferencia del MLP, que descarta la estructura espacial al aplanar la
+imagen, la CNN explota tres propiedades inductivas adecuadas para im\'agenes: \emph{localidad}
+(filtros que detectan patrones locales como bordes y trazos), \emph{invariancia a la traslaci\'on}
+(los mismos filtros se aplican en toda la imagen) y \emph{compartici\'on de par\'ametros} (un filtro
+reutiliza sus pesos en cada posici\'on). Esto le permite generalizar mejor con \emph{menos}
+par\'ametros (\CNNparams{} frente a \MLPparams{} del MLP).
+
+\paragraph{\textmd{2. ¿Qu\'e hiperpar\'ametros fueron m\'as importantes?}}
+La elecci\'on de arquitectura (CNN vs MLP) domina sobre cualquier ajuste fino. Dentro de la CNN, la
+combinaci\'on de batch normalization y una tasa de aprendizaje adecuada determina la velocidad de
+convergencia; para la generalizaci\'on, el data augmentation y el dropout son los que m\'as aportan.
+
+\paragraph{\textmd{3. ¿D\'onde comete errores el modelo?}}
+En d\'igitos visualmente ambiguos (Fig.~\ref{fig:confusion}): pares como \(4/9\), \(3/5\) y \(7/2\),
+y en trazos at\'ipicos o incompletos. Son errores ``razonables'' que un humano tambi\'en podr\'ia
+cometer.
+
+\paragraph{\textmd{4. ¿C\'omo mejorar\'ias el sistema?}}
+Con arquitecturas m\'as profundas con conexiones residuales, \emph{ensembles} de varias CNN, data
+augmentation m\'as rico (deformaciones el\'asticas, \emph{cutout}), b\'usqueda de hiperpar\'ametros, y
+t\'ecnicas como \emph{label smoothing} o \emph{test-time augmentation}. Estas v\'ias permiten acercarse
+al estado del arte (\(>99.7\%\)) en MNIST.
+
+% ============================================================================
+\section{Conclusiones y reproducibilidad}
+% ============================================================================
+La CNN supera consistentemente al MLP en MNIST usando menos par\'ametros, y la regularizaci\'on
+mejora la generalizaci\'on hasta \CNNRtest\% en prueba, cumpliendo la meta del \SI{98}{\percent}. El
+sesgo inductivo de las convoluciones explica esta ventaja en datos de imagen. Todo el flujo
+---datos, entrenamiento, evaluaci\'on, figuras y este reporte--- es reproducible con un \'unico
+comando (\texttt{make all}); los hiperpar\'ametros est\'an versionados en archivos de configuraci\'on
+y las m\'etricas se registran en \texttt{results/metrics.json}, que constituye la fuente de verdad de
+los valores aqu\'i reportados.
+
+\small
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

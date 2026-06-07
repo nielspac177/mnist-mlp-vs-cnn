@@ -1,0 +1,18 @@
+# Configuracion de la CNN (Parte B), sin regularizacion adicional
+name: cnn
+model:
+  type: cnn
+  channels: [32, 64]   # 2 bloques convolucionales (requisito del enunciado)
+  fc_hidden: 128
+  dropout: 0.0
+  batchnorm: true
+training:
+  epochs: 15
+  batch_size: 128
+  lr: 0.001
+  weight_decay: 0.0
+  optimizer: adam
+  scheduler: none
+  augment: false
+  early_stopping_patience: 5
+seed: 42

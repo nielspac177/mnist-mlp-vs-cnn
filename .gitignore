@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# uv
+.uv/
+
+# Datos descargados (MNIST se descarga en tiempo de ejecucion)
+data/
+
+# Checkpoints de modelos (pesados; se regeneran al entrenar)
+*.pt
+*.pth
+checkpoints/
+
+# LaTeX artefactos de compilacion
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.bbl
+report/*.blg
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+
+# Sistema operativo / editores
+.DS_Store
+.idea/
+.vscode/
+
+# Caches de test/lint
+.pytest_cache/
+.ruff_cache/
