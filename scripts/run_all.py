@@ -117,6 +117,13 @@ def main() -> None:
     }
     save_json(payload, RESULTS_DIR / "metrics.json")
 
+    # Regenera los macros LaTeX del reporte desde los resultados recien guardados,
+    # de modo que report.tex nunca pueda divergir de metrics.json.
+    if not args.skip_ablation:
+        from mnist_dl.report_macros import write_macros
+
+        print(f"Macros LaTeX regenerados en {write_macros()}")
+
     print("\n================ RESUMEN ================")
     for r in main_results:
         print(f"  {MAIN_LABELS[r['name']]:<24} params={r['n_params']:>9,}  "

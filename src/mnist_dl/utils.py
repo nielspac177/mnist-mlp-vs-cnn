@@ -25,10 +25,12 @@ RESULTS_DIR = REPO_ROOT / "results"
 def set_seed(seed: int = 42) -> None:
     """Fija todas las semillas para maxima reproducibilidad.
 
-    Nota: en el backend MPS (Apple Silicon) algunas operaciones no son
-    totalmente deterministas, por lo que puede haber variaciones minimas
-    entre ejecuciones aunque la semilla sea la misma. Esto se documenta en
-    el reporte.
+    Nota: ni MPS (Apple Silicon) ni CUDA garantizan determinismo total con
+    esta configuracion: algunas operaciones siguen siendo no deterministas
+    (en CUDA se necesitaria ademas torch.use_deterministic_algorithms(True)
+    y CUBLAS_WORKSPACE_CONFIG, a costa de rendimiento). Puede haber
+    variaciones minimas entre ejecuciones aunque la semilla sea la misma;
+    esto se documenta en el reporte.
     """
     os.environ["PYTHONHASHSEED"] = str(seed)
     random.seed(seed)

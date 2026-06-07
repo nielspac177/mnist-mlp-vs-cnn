@@ -107,6 +107,9 @@ def get_dataloaders(
     train_subset = Subset(full_train, train_idx)
     val_subset = Subset(full_train_eval, val_idx)  # sin aumento
 
+    # El generator seedeado controla el barajado del train loader (y, con el,
+    # el orden en que se aplican las transformaciones aleatorias del augment).
+    # val/test no lo necesitan: no barajan y usan transforms deterministas.
     g = make_generator(seed)
     common = dict(num_workers=num_workers, worker_init_fn=seed_worker, pin_memory=False)
     train_loader = DataLoader(

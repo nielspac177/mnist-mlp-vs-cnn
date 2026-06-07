@@ -27,6 +27,9 @@ impacto de técnicas de regularización**.
 
 Los números exactos y su análisis están en [`report/report.pdf`](report/report.pdf) y en
 [`results/metrics.json`](results/metrics.json) (fuente de verdad, regenerada en cada entrenamiento).
+Los valores numéricos del reporte LaTeX **no están escritos a mano**: se generan automáticamente
+desde `metrics.json` (módulo `mnist_dl.report_macros` → `results/tables/report_macros.tex`), por lo
+que el reporte no puede divergir de los datos al re-entrenar.
 
 ---
 

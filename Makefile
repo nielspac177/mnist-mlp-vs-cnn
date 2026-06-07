@@ -12,9 +12,9 @@ help:
 	@echo "  lint     - Linter (ruff)"
 	@echo "  train    - Entrena los 3 modelos + ablacion (scripts/run_all.py)"
 	@echo "  report   - Compila el reporte LaTeX -> report/report.pdf"
-	@echo "  all      - setup + test + train + report"
+	@echo "  all      - setup + lint + test + train + report"
 	@echo "  reproduce- Alias de 'all' (reproduce todo de cero)"
-	@echo "  clean    - Borra artefactos de compilacion y resultados generados"
+	@echo "  clean    - Borra artefactos de compilacion LaTeX y caches (NO toca results/)"
 
 setup:
 	$(UV) sync --extra dev
@@ -35,7 +35,7 @@ report:
 	  pdflatex -interaction=nonstopmode report.tex
 	@echo "PDF generado en report/report.pdf"
 
-all: setup test train report
+all: setup lint test train report
 
 reproduce: all
 

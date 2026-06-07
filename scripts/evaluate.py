@@ -25,7 +25,9 @@ def main() -> None:
     args = parser.parse_args()
 
     device = get_device(args.device)
-    ckpt = torch.load(args.checkpoint, map_location=device, weights_only=False)
+    # weights_only=True: carga segura. El checkpoint solo contiene tensores y un
+    # dict de configuracion con tipos primitivos (ver experiment.run_experiment).
+    ckpt = torch.load(args.checkpoint, map_location=device, weights_only=True)
     cfg = ckpt["config"]
 
     model = build_model(cfg["model"])
