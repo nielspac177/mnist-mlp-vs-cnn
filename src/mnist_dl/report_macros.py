@@ -73,6 +73,20 @@ def generate_macros(results_dir: Path = RESULTS_DIR) -> str:
             f"\\newcommand{{\\AblPlarge}}{{{_fmt_int(abl['mlp_w1024']['n_params'])}}}",
         ]
 
+    reg = {a["name"]: a for a in data.get("ablation_regularization", [])}
+    reg_macro = {"cnn_drop": "AblDrop", "cnn_wd": "AblWD", "cnn_aug": "AblAug",
+                 "cnn_sched": "AblSched"}
+    for name, mac in reg_macro.items():
+        if name not in reg:
+            continue
+        a = reg[name]
+        cm = np.array(a["confusion_matrix"])
+        errors = int(cm.sum() - np.trace(cm))
+        lines += [
+            f"\\newcommand{{\\{mac}test}}{{{_fmt_pct(a['test_acc'])}}}",
+            f"\\newcommand{{\\{mac}err}}{{{errors}}}",
+        ]
+
     env = data["environment"]
     lines.append(f"\\newcommand{{\\EnvTorch}}{{{env['torch']}}}")
     return "\n".join(lines) + "\n"

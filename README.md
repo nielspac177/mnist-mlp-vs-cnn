@@ -25,6 +25,25 @@ impacto de técnicas de regularización**.
 > Resultados reales obtenidos con PyTorch 2.12 sobre Apple Silicon (MPS), semilla 42.
 > Solo 50 de las 10,000 imágenes de prueba se clasifican mal con la CNN regularizada.
 
+### Ablación individual de regularización
+
+Partiendo de la CNN base, se activa **una técnica a la vez** (mismo presupuesto de épocas) para aislar
+su contribución:
+
+| Configuración | Test Acc | Errores (de 10 000) |
+|---------------|:--------:|:-------------------:|
+| CNN base (ninguna) | 99.17% | 83 |
+| + Dropout | 99.19% | 81 |
+| + Weight decay | 99.01% | 99 |
+| + Augmentation | **99.30%** | 70 |
+| + LR scheduling | 99.26% | 74 |
+| CNN + Reg. (las cuatro) | **99.50%** | 50 |
+
+Hallazgos: el **data augmentation** es la técnica individual más efectiva; el **weight decay por sí
+solo empeora** levemente (subajuste a este presupuesto); y **combinar las cuatro es sinérgico**, no
+aditivo: juntas (99.50%) baten a cualquiera por separado. Reproducible con
+`uv run python scripts/run_all.py --reg-ablation-only`.
+
 Los números exactos y su análisis están en [`report/report.pdf`](report/report.pdf) y en
 [`results/metrics.json`](results/metrics.json) (fuente de verdad, regenerada en cada entrenamiento).
 Los valores numéricos del reporte LaTeX **no están escritos a mano**: se generan automáticamente
@@ -74,6 +93,10 @@ uv run python scripts/evaluate.py --checkpoint checkpoints/cnn.pt
 
 # Prueba de humo (2 épocas) para verificar el pipeline
 uv run python scripts/run_all.py --quick
+
+# Solo la ablación individual de regularización (no re-entrena los 3 modelos;
+# se fusiona en el metrics.json existente)
+uv run python scripts/run_all.py --reg-ablation-only
 ```
 
 ---

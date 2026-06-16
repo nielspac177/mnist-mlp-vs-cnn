@@ -233,6 +233,39 @@ La exactitud de prueba mejora de \CNNtest\% a \CNNRtest\%, y los errores bajan d
 coadaptaci\'on de neuronas, el weight decay penaliza pesos grandes, y el augmentation expone al
 modelo a variaciones realistas (rotaciones y traslaciones) que mejoran la invariancia.
 
+\paragraph{Ablaci\'on individual de las t\'ecnicas.} Para aislar la contribuci\'on de cada t\'ecnica
+se parte de la CNN base y se activa \emph{una a la vez}, conservando el mismo presupuesto de
+entrenamiento (Tabla~\ref{tab:reg-ablation}, Fig.~\ref{fig:reg-ablation}). El \textbf{data
+augmentation} es el componente individual m\'as efectivo (\AblAugtest\%, \AblAugerr{} errores frente
+a \CNNerrors{} de la base), seguido del \emph{LR scheduling} (\AblSchedtest\%); el \textbf{dropout}
+apenas mueve la aguja a este presupuesto (\AblDroptest\%). Un resultado revelador es que el
+\textbf{weight decay por s\'i solo \emph{empeora} levemente} la exactitud de prueba
+(\AblWDtest\%, \AblWDerr{} errores): con solo \CNNbestep{}--15 \'epocas y sin augmentation, la
+penalizaci\'on $L_2$ tiende a un ligero subajuste. Sin embargo, \emph{combinar las cuatro}
+(\CNNRtest\%, \CNNRerrors{} errores) supera por amplio margen a cualquier t\'ecnica aislada: el efecto
+es \textbf{sin\'ergico}, no aditivo. El augmentation aporta el grueso de la mejora y el resto de
+t\'ecnicas, que solas hacen poco o incluso estorban, s\'i ayudan a estabilizar y regularizar ese
+entrenamiento m\'as largo y variado. Esto matiza la idea simplista de ``m\'as regularizaci\'on es
+mejor'' y es coherente con el peso que la literatura asigna al data augmentation y al
+dropout~\cite{srivastava2014dropout}.
+
+\begin{table}[H]
+\centering
+\caption{Ablaci\'on individual: cada t\'ecnica activada por separado sobre la CNN base, con el mismo
+presupuesto de \'epocas. ``Errores'' = im\'agenes mal clasificadas de las 10\,000 de prueba.}
+\label{tab:reg-ablation}
+\small
+\input{../results/tables/reg_ablation.tex}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{../results/figures/reg_ablation.png}
+\caption{Errores en test (de 10\,000) por configuraci\'on. Gris: CNN base; azul: cada t\'ecnica por
+separado; verde: las cuatro combinadas.}
+\label{fig:reg-ablation}
+\end{figure}
+
 \paragraph{Ablaci\'on del ancho del MLP.} Para responder ``\,\emph{c\'omo afecta el n\'umero de
 neuronas por capa}\,'', se entrenan MLP con primera capa oculta de 256, 512 y 1024 neuronas. Ampliar
 de 256 (\AblPsmall{} par\'ametros) a 512 neuronas mejora la exactitud de prueba de \AblWsmall\% a
@@ -254,12 +287,14 @@ par\'ametros (\CNNparams{} frente a \MLPparams{} del MLP).
 
 \paragraph{\textmd{2. ¿Qu\'e hiperpar\'ametros fueron m\'as importantes?}}
 La elecci\'on de arquitectura (CNN vs MLP) domina sobre cualquier ajuste fino: ninguna variante del
-MLP de la ablaci\'on se acerca a la CNN. En nuestros experimentos, el conjunto de t\'ecnicas de
-regularizaci\'on (evaluado en bloque) redujo los errores de prueba de \CNNerrors{} a \CNNRerrors;
-seg\'un la literatura, el data augmentation y el dropout suelen ser los componentes que m\'as
-aportan a la generalizaci\'on~\cite{srivastava2014dropout}, aunque aislar la contribuci\'on de cada
-t\'ecnica requerir\'ia una ablaci\'on individual que dejamos como trabajo futuro. El ancho del MLP
-mostr\'o rendimientos decrecientes a partir de 512 neuronas.
+MLP de la ablaci\'on se acerca a la CNN. Dentro de la regularizaci\'on, la ablaci\'on individual
+(Tabla~\ref{tab:reg-ablation}) muestra que el \textbf{data augmentation} es la t\'ecnica que m\'as
+aporta a la generalizaci\'on por s\'i sola (\AblAugtest\%), seguida del \emph{LR scheduling}; el
+dropout aislado apenas influye y el \textbf{weight decay solo incluso perjudica} ligeramente. Lo
+relevante es que las cuatro juntas (\CNNRtest\%) baten a cualquiera por separado: el efecto es
+sin\'ergico y reducen los errores de \CNNerrors{} a \CNNRerrors, en l\'inea con la
+literatura~\cite{srivastava2014dropout}. El ancho del MLP, en cambio, mostr\'o rendimientos
+decrecientes a partir de 512 neuronas.
 
 \paragraph{\textmd{3. ¿D\'onde comete errores el modelo?}}
 En d\'igitos visualmente ambiguos (Fig.~\ref{fig:confusion}): para la CNN regularizada, los pares

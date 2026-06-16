@@ -153,6 +153,31 @@ def plot_per_class_accuracy(cm: np.ndarray, title: str, path: str | Path) -> Pat
     return _save(fig, path)
 
 
+def plot_reg_ablation(
+    names: list[str],
+    errors: list[int],
+    path: str | Path,
+) -> Path:
+    """Ablacion individual de regularizacion: errores en test por configuracion.
+
+    El primer elemento es la CNN base (gris, sin regularizacion) y el ultimo es la
+    CNN con las cuatro tecnicas (verde); en medio, cada tecnica activada por separado.
+    """
+    n = len(names)
+    colors = ["#888888"] + ["#4c72b0"] * (n - 2) + ["#55a868"]
+    fig, ax = plt.subplots(figsize=(8, 4))
+    bars = ax.bar(range(n), errors, color=colors[:n])
+    ax.set_xticks(range(n))
+    ax.set_xticklabels(names, rotation=20, ha="right")
+    ax.set_ylabel("Errores en test (de 10 000)")
+    ax.set_title("Ablación individual de regularización", fontweight="bold")
+    ax.set_ylim(0, max(errors) * 1.18)
+    for bar, e in zip(bars, errors, strict=True):
+        ax.text(bar.get_x() + bar.get_width() / 2, e, str(e),
+                ha="center", va="bottom", fontsize=9)
+    return _save(fig, path)
+
+
 def plot_model_comparison(
     names: list[str],
     test_accs: list[float],

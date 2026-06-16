@@ -1,0 +1,12 @@
+\begin{tabular}{llrr}
+\toprule
+Configuraci\'on & T\'ecnica & Test Acc & Errores \\
+\midrule
+CNN base & ninguna & 99.17\% & 83 \\
++ Dropout & Dropout & 99.19\% & 81 \\
++ Weight decay & Weight decay & 99.01\% & 99 \\
++ Augmentation & Augmentation & 99.30\% & 70 \\
++ LR scheduling & LR scheduling & 99.26\% & 74 \\
+CNN + Reg. & las cuatro & 99.50\% & 50 \\
+\bottomrule
+\end{tabular}
